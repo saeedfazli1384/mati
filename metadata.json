@@ -1,0 +1,8 @@
+{
+  "name": "Remix: دفتر زندگی من",
+  "description": "دفترچه خاطرات و مدیریت زندگی شخصی شامل مدیریت افراد، یادداشت‌ها و تقویم روزانه",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
