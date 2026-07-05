@@ -125,7 +125,41 @@ fun AuthScreen(
                         modifier = Modifier.align(Alignment.Start)
                     )
 
-                    Spacer(modifier = Modifier.height(20.dp))
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    val isFirebaseAvailable = remember { viewModel.repository.isFirebaseAvailable() }
+
+                    if (!isFirebaseAvailable) {
+                        Card(
+                            colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF9E6)),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(bottom = 16.dp),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFFFE0B2))
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Info,
+                                    contentDescription = null,
+                                    tint = Color(0xFFE65100),
+                                    modifier = Modifier.size(20.dp)
+                                )
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Text(
+                                    text = "جهت تست در شبیه‌ساز، می‌توانید با هر ایمیلی به صورت محلی وارد شوید (سرویس کلود فایربیس روی این نسخه فعال نیست).",
+                                    style = MaterialTheme.typography.bodySmall.copy(
+                                        color = Color(0xFFE65100),
+                                        fontSize = 11.sp,
+                                        lineHeight = 16.sp
+                                    )
+                                )
+                            }
+                        }
+                    }
 
                     // Email Field
                     OutlinedTextField(
